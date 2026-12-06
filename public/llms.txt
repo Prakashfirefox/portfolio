@@ -1,0 +1,13 @@
+# Prakash Selvam
+
+> Senior Fullstack Engineer in Chennai, India, with 8+ years of experience. Works mainly in
+> Node.js, TypeScript, NestJS, Express.js and React, building REST APIs, event-driven
+> microservices (RabbitMQ, Kafka, BullMQ) and AI document processing workflows.
+
+- Current role: Software Engineer, Evvo Technology Solutions (Sep 2025 to present)
+- Previous: Software Engineer, Realtekh Software Service Pvt. Ltd. (Oct 2020 to Sep 2025)
+- Previous: Support Associate, Amazon (Aug 2018 to Sep 2020)
+- Databases: PostgreSQL, MySQL, MongoDB, Redis
+- Cloud and DevOps: AWS, Docker, Kubernetes, GitHub Actions
+- Auth: JWT, RBAC, OAuth 2.0, Keycloak
+- Contact: sv.prakash1006@gmail.com

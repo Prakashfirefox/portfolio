@@ -1,0 +1,66 @@
+---
+import { siAstro, siReact, siTailwindcss } from "simple-icons";
+import SocialLinks from "./socialLinks.astro";
+import { profile } from "@/data/profile";
+
+const currentYear = new Date().getFullYear();
+
+const builtWith = [
+  { desc: "Built with", name: "Astro", path: siAstro.path },
+  { desc: "Islands in", name: "React", path: siReact.path },
+  { desc: "Styled with", name: "Tailwind CSS", path: siTailwindcss.path },
+];
+---
+
+<footer class="w-full py-12 border-t border-[#ffffff10]">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10">
+      <div class="flex flex-col lg:items-start items-center gap-4">
+        <p class="text-(--white) text-lg font-medium">{profile.name}</p>
+        <p class="text-(--white-icon) text-sm text-center lg:text-left">
+          {profile.role} · {profile.location}
+        </p>
+        <div class="flex gap-6 sm:gap-8">
+          <SocialLinks variant="plain" />
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <ul class="grid grid-cols-1 gap-3 w-full max-w-xs py-2">
+          {
+            builtWith.map((tech) => (
+              <li class="flex items-center justify-center lg:justify-normal gap-3 text-(--white-icon) text-sm">
+                <span>{tech.desc}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5 opacity-60" aria-hidden="true">
+                  <path d={tech.path} />
+                </svg>
+                <span>{tech.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <nav aria-label="Footer" class="flex flex-col items-center lg:items-end">
+        <ul class="space-y-2 text-sm text-(--white-icon) text-center lg:text-right">
+          <li><a class="hover:text-(--white) transition-colors" href="#home">Home</a></li>
+          <li><a class="hover:text-(--white) transition-colors" href="#experience">Experience</a></li>
+          <li><a class="hover:text-(--white) transition-colors" href="#projects">Projects</a></li>
+          <li><a class="hover:text-(--white) transition-colors" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-[#ffffff10]">
+      <p class="text-center text-sm text-(--white-icon)">
+        <!-- The MIT License of the original template requires keeping this credit. -->
+        <span class="block sm:inline">
+          Copyright © {currentYear} {profile.name}. Theme by{" "}
+          <a target="_blank" rel="noopener noreferrer" class="hover:text-(--white) transition duration-300" href="https://github.com/Gothsec">Andres Hernandez</a>,{" "}
+          distributed by{" "}
+          <a target="_blank" rel="noopener noreferrer" class="hover:text-(--white) transition duration-300" href="https://themewagon.com">ThemeWagon</a>.
+        </span>
+      </p>
+    </div>
+  </div>
+</footer>

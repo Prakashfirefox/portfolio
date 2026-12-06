@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-scale: scaleAnim 300ms ease-in-out;
+
+  @keyframes scaleAnim {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Tailwind v4 defaults borders to currentColor; match the theme's faint line instead. */
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: #ffffff10;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@font-face {
+  font-family: "Montserrat Variable";
+  src: url("/fonts/montserrat-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #101010;
+  --component-bg: #141414;
+  --sec: #a476ff;
+  --white: #dfdfdf;
+  --white-icon: #f3f3f398;
+  --white-icon-tr: #f3f3f310;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Must stay inside a layer: unlayered rules beat every Tailwind v4 utility.
+   Preflight already resets margin, padding and box-sizing. */
+@layer base {
+  * {
+    font-family:
+      "Montserrat Variable",
+      -apple-system,
+      system-ui,
+      sans-serif;
+  }
+}
+
+*::selection {
+  background-color: var(--sec);
+  color: var(--background);
+}
+
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border-radius: 30px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sec);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a var(--background);
+}
+
+/* Anchor targets land below the fixed desktop nav. */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+.shiny-sec {
+  background: linear-gradient(135deg, #a476ff 25%, #eee5ff 50%, #a476ff 75%);
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 100% 50%;
+  }
+  30%,
+  70% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-sec,
+  .animate-scroll {
+    animation: none;
+  }
+}
+
+/* Room for the bottom nav bar on phones. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 70px;
+  }
+}

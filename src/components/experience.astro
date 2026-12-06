@@ -1,0 +1,111 @@
+---
+import { experience, formatMonth } from "@/data/profile";
+
+const VISIBLE = 4;
+---
+
+<section
+  id="experience"
+  class="py-12 border-t border-[#ffffff10] text-(--white)"
+>
+  <div class="max-w-5xl mx-auto">
+    <p class="text-lg text-(--sec) mb-2 shiny-sec">Where I've worked</p>
+    <h2 class="text-4xl md:text-5xl font-medium mb-10">Experience</h2>
+
+    <ol class="relative border-l border-(--white-icon-tr) ml-2 md:ml-3 space-y-10">
+      {
+        experience.map((job) => (
+          <li class="pl-6 md:pl-10 relative">
+            <span
+              class:list={[
+                "absolute -left-[7px] top-2 size-3 rounded-full ring-4 ring-(--background)",
+                job.end === null ? "bg-[#A9FF5B]" : "bg-(--sec)",
+              ]}
+              aria-hidden="true"
+            />
+            <article class="bg-[#1414149c] border border-(--white-icon-tr) rounded-2xl p-5 md:p-7">
+              <header class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-xl md:text-2xl font-semibold">{job.company}</h3>
+                  <p class="text-(--sec)">{job.title}</p>
+                </div>
+                <div class="md:text-right text-sm text-(--white-icon) shrink-0">
+                  <p>
+                    <time datetime={job.start}>{formatMonth(job.start)}</time>
+                    {" – "}
+                    {job.end ? <time datetime={job.end}>{formatMonth(job.end)}</time> : (
+                      <span class="text-[#A9FF5B]">Present</span>
+                    )}
+                  </p>
+                  <p>{job.location}</p>
+                </div>
+              </header>
+
+              {job.projects && (
+                <div class="mb-5">
+                  <h4 class="text-sm uppercase tracking-wider text-(--white-icon) mb-2">Projects</h4>
+                  <ul class="flex flex-wrap gap-2">
+                    {job.projects.map((p) => (
+                      <li
+                        class="text-sm px-3 py-1 rounded-full border border-(--white-icon-tr) bg-(--white-icon-tr) text-(--white)"
+                        title={p.description}
+                      >
+                        {p.name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <h4 class="text-sm uppercase tracking-wider text-(--white-icon) mb-2">
+                Roles and responsibilities
+              </h4>
+              <ul class="space-y-2 text-(--white-icon) text-sm md:text-base">
+                {job.responsibilities.slice(0, VISIBLE).map((r) => (
+                  <li class="flex gap-3">
+                    <span class="text-(--sec)" aria-hidden="true">▹</span>
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {job.responsibilities.length > VISIBLE && (
+                <details class="group mt-2">
+                  <summary class="list-none cursor-pointer inline-flex items-center gap-1 text-sm text-(--white-icon) hover:text-(--white) transition-colors mt-1">
+                    <span class="group-open:hidden">
+                      Show {job.responsibilities.length - VISIBLE} more
+                    </span>
+                    <span class="hidden group-open:inline">Show less</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="size-5 transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    >
+                      <path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z" />
+                    </svg>
+                  </summary>
+                  <ul class="space-y-2 text-(--white-icon) text-sm md:text-base mt-2">
+                    {job.responsibilities.slice(VISIBLE).map((r) => (
+                      <li class="flex gap-3">
+                        <span class="text-(--sec)" aria-hidden="true">▹</span>
+                        <span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

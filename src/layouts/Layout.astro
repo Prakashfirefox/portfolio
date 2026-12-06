@@ -1,0 +1,103 @@
+---
+import "@/styles/global.css";
+import { profile, experience } from "@/data/profile";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} | ${profile.role}`,
+  description = profile.seoDescription,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og-image.png", Astro.site).href;
+const sameAs = [profile.github, profile.linkedin].filter(Boolean);
+const current = experience.find((job) => job.end === null);
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: canonical,
+  image: ogImage,
+  email: `mailto:${profile.email}`,
+  jobTitle: profile.role,
+  description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Chennai",
+    postalCode: "600129",
+    addressCountry: "IN",
+  },
+  ...(current && {
+    worksFor: { "@type": "Organization", name: current.company },
+  }),
+  knowsAbout: [
+    "Node.js",
+    "TypeScript",
+    "NestJS",
+    "Express.js",
+    "React.js",
+    "Next.js",
+    "Microservices",
+    "Event-Driven Architecture",
+    "RabbitMQ",
+    "Kafka",
+    "PostgreSQL",
+    "MongoDB",
+    "AWS",
+    "Docker",
+    "Kubernetes",
+    "LLM Integration",
+  ],
+  ...(sameAs.length && { sameAs }),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#101010" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={`${profile.name} Portfolio`} />
+    <meta property="profile:first_name" content="Prakash" />
+    <meta property="profile:last_name" content="Selvam" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  </head>
+  <body class="bg-(--background) sm:px-28 lg:px-20 px-9">
+    <slot />
+  </body>
+</html>

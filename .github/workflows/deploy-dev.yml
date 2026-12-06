@@ -1,0 +1,36 @@
+name: Deploy to server
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEPLOY_HOST: 189.72.179.24
+      DEPLOY_USER: root
+      # Server host key, so the connection fails if the server is replaced or spoofed.
+      DEPLOY_HOST_KEY: "189.72.179.24 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGn2KPSJ5ClR70e/pzQHLqIo0Bu0ztG9OgiG2J97B9R7"
+    steps:
+      - name: Deploy portfolio
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::warning::DEPLOY_SSH_KEY secret is not set; skipping deploy."
+            exit 0
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          # The server key only allows running deploy.sh; "portfolio" is its argument.
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 "$DEPLOY_USER@$DEPLOY_HOST" portfolio

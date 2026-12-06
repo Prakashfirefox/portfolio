@@ -1,0 +1,103 @@
+---
+import {
+  siNodedotjs,
+  siTypescript,
+  siJavascript,
+  siReact,
+  siNestjs,
+  siExpress,
+  siNextdotjs,
+  siSpringboot,
+  siPython,
+  siPostgresql,
+  siMysql,
+  siMongodb,
+  siRedis,
+  siRabbitmq,
+  siApachekafka,
+  siDocker,
+  siKubernetes,
+  siGithubactions,
+  siKeycloak,
+  siPrisma,
+} from "simple-icons";
+
+// simple-icons no longer ships the AWS logo, so AWS uses a generic cloud glyph.
+const awsCloud = {
+  title: "AWS",
+  path: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Zm0-7h-3.1l-.42-1.4A5 5 0 1 0 9 17h8.5a2.5 2.5 0 1 0 0-5Z",
+};
+
+const technologies = [
+  { ...siNodedotjs, title: "Node.js" },
+  siTypescript,
+  siNestjs,
+  { ...siExpress, title: "Express.js" },
+  siReact,
+  { ...siNextdotjs, title: "Next.js" },
+  siJavascript,
+  siPostgresql,
+  siMongodb,
+  siMysql,
+  siRedis,
+  siRabbitmq,
+  { ...siApachekafka, title: "Kafka" },
+  siDocker,
+  siKubernetes,
+  awsCloud,
+  siGithubactions,
+  siKeycloak,
+  siPrisma,
+  siSpringboot,
+  siPython,
+].map(({ title, path }) => ({ title, path }));
+---
+
+<div class="relative overflow-x-hidden py-8" aria-label="Technologies I work with">
+  <div class="pointer-events-none absolute inset-y-0 left-0 w-32 bg-linear-to-r from-(--background) to-transparent z-20"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 w-32 bg-linear-to-l from-(--background) to-transparent z-20"></div>
+
+  <ul class="flex animate-scroll w-max will-change-transform">
+    {
+      [...technologies, ...technologies].map((tech, index) => (
+        <li
+          class="flex items-center gap-2 pr-12 md:pr-20 group transition-all duration-300"
+          aria-hidden={index >= technologies.length ? "true" : undefined}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="h-7 w-7 text-(--white-icon) transition-transform group-hover:scale-110 opacity-80"
+            aria-hidden="true"
+          >
+            <path d={tech.path} />
+          </svg>
+          <span class="text-lg font-medium text-(--white-icon) whitespace-nowrap">
+            {tech.title}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style is:global>
+  @keyframes scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .animate-scroll {
+    animation: scroll 70s linear infinite;
+  }
+
+  @media (min-width: 768px) {
+    .animate-scroll {
+      animation-duration: 60s;
+    }
+  }
+</style>

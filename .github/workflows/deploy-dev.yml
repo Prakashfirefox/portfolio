@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DEPLOY_HOST: 189.72.179.24
+      DEPLOY_HOST: 200.141.2.174
       DEPLOY_USER: root
       # Server host key, so the connection fails if the server is replaced or spoofed.
-      DEPLOY_HOST_KEY: "189.72.179.24 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGn2KPSJ5ClR70e/pzQHLqIo0Bu0ztG9OgiG2J97B9R7"
+      DEPLOY_HOST_KEY: "200.141.2.174 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDQQzYeB55cD3rXMgvV9S8knHlSHTtc4BdY8Pt/e5fjo"
     steps:
       - name: Deploy portfolio
         env:

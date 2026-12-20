@@ -21,10 +21,10 @@ jobs:
     steps:
       - name: Deploy portfolio
         env:
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY || secrets.DEPLOY_SSH_KEY_NEW }}
         run: |
           if [ -z "$DEPLOY_SSH_KEY" ]; then
-            echo "::warning::DEPLOY_SSH_KEY secret is not set; skipping deploy."
+            echo "::warning::neither DEPLOY_SSH_KEY nor DEPLOY_SSH_KEY_NEW secret is set; skipping deploy."
             exit 0
           fi
           install -m 700 -d ~/.ssh
